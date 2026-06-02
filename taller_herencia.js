@@ -178,14 +178,37 @@ serie1.retirar();
 console.log(serie1.estado());
 
 
+/*2.3 Catalogo completo
+Con las tres clases definidas, construyan este escenario: 1. Creen al menos tres peliculas y tres series.
+2. Guarden todo en un array llamado catalogo.
+3. Recorran el catalogo con un for e impriman la ficha() de cada elemento.
+4. Retiren dos contenidos e impriman su estado() para verificar.
+5. Cuenten cuantos elementos siguen disponibles e impriman el resultado.*/
+
 let pelicula2 = new Pelicula("The Matrix", "Acción", 1999, 136);
+let pelicula3 = new Pelicula("Interstellar", "Ciencia ficción", 2014, 169);
 let serie2 = new Serie("The Crown", "Drama", 2016, 4);
-console.log(pelicula2.ficha()); 
-console.log(serie2.ficha());
+let serie3 = new Serie("Stranger Things", "Suspenso", 2016, 4);
+
+let catalogo = [pelicula1, pelicula2, pelicula3, serie1, serie2, serie3];
+
+for (let i = 0; i < catalogo.length; i++) {
+    console.log(catalogo[i].ficha());
+}
+
 pelicula2.retirar();
 serie2.retirar();
-console.log(pelicula2.estado());
-console.log(serie2.estado());
-serie1.registrarEpisodios(10);
-console.log(serie1.ficha());
+
+for (let i = 0; i < catalogo.length; i++) {
+    console.log(catalogo[i].estado());
+}
+
+let disponibles = 0;
+for (let i = 0; i < catalogo.length; i++) {
+    if (catalogo[i].disponible) {
+        disponibles++;
+    }
+}
+console.log("Elementos disponibles: " + disponibles);
+
 
